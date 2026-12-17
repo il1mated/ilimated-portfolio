@@ -1,3 +1,5 @@
-# Ilimated portfolio design
+# Ilimated — product landing
 
-Use the classic dark background, glass navigation and contact button, and the wordmark as the focal point of the first screen. The current hero is text-only. Keep the animated location flag, responsive spacing, and keyboard access. Maintain a reduced-motion alternative.
+Reference: cinematic Apple product pages, adapted for an independent portfolio. A dark hero pairs a short message with a device showing the real Apex Detailing demo; a quiet light canvas gives the project work room. Use clear, compact navigation, one blue accent, neutral system surfaces, and a consistent typography scale.
+
+Only the hero preview moves with scrolling; respect reduced motion. The three color swatches change the finish of the demo frame. Use no borrowed Apple logos, claims, or product artwork.

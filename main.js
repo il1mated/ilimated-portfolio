@@ -1,25 +1,15 @@
-const clock = document.querySelector("time");
-const format = new Intl.DateTimeFormat("ru-RU", {
-  timeZone: "Asia/Krasnoyarsk", hour: "2-digit", minute: "2-digit"
-});
-function showTime() {
-  clock.textContent = format.format(new Date());
-  clock.dateTime = clock.textContent;
-}
-showTime();
-setInterval(showTime, 15000);
-
-const palette = document.querySelector(".palette");
-palette.hidden = false;
-palette.addEventListener("click", (event) => {
-  const choice = event.target.closest("button");
-  if (!choice) return;
-  document.documentElement.dataset.palette = choice.dataset.color;
-  for (const button of palette.querySelectorAll("button")) {
-    button.setAttribute("aria-pressed", String(button === choice));
+const finish = document.querySelector(".finish");
+const finishName = finish.querySelector(".finish-name");
+finish.hidden = false;
+finish.addEventListener("click", (event) => {
+  const selected = event.target.closest("button[data-finish]");
+  if (!selected) return;
+  document.documentElement.dataset.finish = selected.dataset.finish;
+  finishName.textContent = selected.dataset.label;
+  for (const button of finish.querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(button === selected));
   }
 });
-
 
 const wordmark = document.querySelector(".wordmark");
 const letters = [...wordmark.querySelectorAll(".glyph")];
@@ -42,10 +32,10 @@ wordmark.addEventListener("pointermove", (event) => {
     const delta = (event.clientX-(slot.left+slot.width/2))/(rect.height*.26);
     const weight = Math.max(0, 1-Math.abs(delta)/1.85)**1.45;
     const strength = weight * (i%2===0?1:-1);
-    letter.style.setProperty("--lift", (-weight*(.135-.043*topBias)).toFixed(4)+"em");
-    letter.style.setProperty("--tilt", (strength*13+delta*weight*8).toFixed(2)+"deg");
+    letter.style.setProperty("--lift", (-weight*(.086-.027*topBias)).toFixed(4)+"em");
+    letter.style.setProperty("--tilt", (strength*8+delta*weight*5).toFixed(2)+"deg");
     letter.style.setProperty("--wide", (1+.115*weight).toFixed(3));
-    letter.style.setProperty("--stretch", (1+.245*weight).toFixed(3));
+    letter.style.setProperty("--stretch", (1+.14*weight).toFixed(3));
     letter.style.setProperty("--hue", (identityHues[i]+topBias*25).toFixed(0));
     letter.style.setProperty("--energy",weight.toFixed(3));
     letter.style.setProperty("--shear",(-delta*weight*12).toFixed(2)+"deg");
