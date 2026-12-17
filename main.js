@@ -23,7 +23,7 @@ palette.addEventListener("click", (event) => {
 
 const wordmark = document.querySelector(".wordmark");
 const letters = [...wordmark.querySelectorAll(".glyph")];
-const fancy = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+const fancy = matchMedia("(prefers-reduced-motion: reduce)");
 const identityHues = [164,188,202,229,251,275,304,325];
 let hoverActive = false;
 const clearHover = () => {
@@ -32,7 +32,7 @@ const clearHover = () => {
   for (const letter of letters) letter.removeAttribute("style");
 };
 wordmark.addEventListener("pointermove", (event) => {
-  if (!fancy.matches || event.pointerType === "touch") return;
+  if (fancy.matches || event.pointerType === "touch") return;
   hoverActive = true;
   const rect = wordmark.getBoundingClientRect();
   const topBias = Math.max(-1, Math.min(1, 2*(event.clientY-rect.top)/rect.height-1));
@@ -59,18 +59,3 @@ window.addEventListener("pointermove", (event) => {
   if (!wordmark.contains(event.target)) clearHover();
 }, {capture:true,passive:true});
 window.addEventListener("blur",clearHover);
-
-const stage = document.querySelector(".race-stage");
-function loadRace() {
-  const script = document.createElement("script");
-  script.src = "assets/rb22-view.js";
-  script.async = true;
-  document.head.append(script);
-}
-const seeRace = new IntersectionObserver(([entry],observer) => {
-  if (!entry.isIntersecting) return;
-  observer.disconnect();
-  if ("requestIdleCallback" in window) requestIdleCallback(loadRace,{timeout:650});
-  else setTimeout(loadRace,100);
-},{rootMargin:"120px"});
-seeRace.observe(stage);
