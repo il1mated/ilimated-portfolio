@@ -1,5 +1,5 @@
 # Ilimated — product landing
 
-Reference: cinematic Apple product pages, adapted for an independent portfolio. A dark hero pairs a short message with a device showing the real Apex Detailing demo; a quiet light canvas gives the project work room. Use clear, compact navigation, one blue accent, neutral system surfaces, and a consistent typography scale.
+Reference: cinematic product pages, adapted for an independent portfolio. Keep the dark hero, blue accents and quiet light canvas for case studies. A natural-titanium phone shows a labelled DeutschFlow study mockup, the laptop shows the real Apex Detailing demo, and the monitor illustrates the Telegram bot. In the F1 case study, use a race graphic, not another device.
 
-Only the hero preview moves with scrolling; respect reduced motion. The three color swatches change the finish of the demo frame. Use no borrowed Apple logos, claims, or product artwork.
+The three devices respond to scroll in both directions. Lower sections reveal only when entering the viewport and remain visible afterwards. Keep the page readable before JavaScript loads and when reduced motion is on. The three color swatches change only the laptop finish. No borrowed Apple logos or product artwork.

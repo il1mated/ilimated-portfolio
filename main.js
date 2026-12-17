@@ -51,12 +51,60 @@ window.addEventListener("pointermove", (event) => {
 window.addEventListener("blur",clearHover);
 
 const family = document.querySelector(".device-family");
-if (family && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  family.classList.add("motion-ready");
-  const reveal = new IntersectionObserver((entries, observer) => {
-    if (!entries.some(entry => entry.isIntersecting)) return;
-    family.classList.add("in-view");
-    observer.disconnect();
-  }, { threshold: .16 });
-  reveal.observe(family);
+const progress = document.querySelector(".scroll-progress");
+const revealItems = [...document.querySelectorAll("[data-reveal]")];
+const clamp = (n) => Math.max(0, Math.min(1, n));
+const easing = (n) => 1 - (1 - clamp(n)) ** 2;
+let pendingFrame = 0;
+let observer;
+
+function drawScroll() {
+  pendingFrame = 0;
+  if (fancy.matches) return;
+  const viewport = document.documentElement.clientHeight;
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - viewport);
+  progress.style.transform = `scaleX(${clamp(scrollY / maxScroll)})`;
+  const phase = (viewport * .98 - family.getBoundingClientRect().top) / (viewport * .72);
+  const monitor = easing(phase / .76);
+  const laptop = easing((phase - .08) / .79);
+  const phone = easing((phase - .18) / .82);
+  for (const [key, value] of Object.entries({
+    "--monitor-o": monitor, "--monitor-y": `${(1-monitor)*48}px`,
+    "--laptop-o": laptop, "--laptop-y": `${(1-laptop)*66}px`, "--lid-x": `${(1-laptop)*-25}deg`,
+    "--phone-o": phone, "--phone-y": `${(1-phone)*82}px`, "--phone-r": `${(1-phone)*12}deg`
+  })) family.style.setProperty(key, value);
 }
+
+function cueScroll() {
+  if (!pendingFrame && !fancy.matches) pendingFrame = requestAnimationFrame(drawScroll);
+}
+
+function setMotion() {
+  observer?.disconnect();
+  document.documentElement.classList.toggle("motion-on", !fancy.matches);
+  if (fancy.matches) {
+    for (const item of revealItems) item.classList.remove("reveal-pending");
+    return;
+  }
+  drawScroll();
+  if (!("IntersectionObserver" in window)) return;
+  observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.remove("reveal-pending");
+      observer.unobserve(entry.target);
+    }
+  }, { rootMargin: "0px 0px -5% 0px" });
+  for (const item of revealItems) {
+    // Never hide content already on screen, including a deep link or a restored scroll position.
+    if (item.getBoundingClientRect().top < innerHeight * .95) continue;
+    item.classList.add("reveal-pending");
+    observer.observe(item);
+  }
+}
+
+addEventListener("scroll", cueScroll, { passive: true });
+addEventListener("resize", cueScroll, { passive: true });
+addEventListener("pageshow", cueScroll);
+fancy.addEventListener("change", setMotion);
+setMotion();

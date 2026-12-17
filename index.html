@@ -11,16 +11,17 @@
   <meta property="og:description" content="Веб-проекты и автоматизация на Python. Красноярск, Россия.">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://raw.githubusercontent.com/il1mated/ilimated-portfolio/main/assets/devices-share.jpg">
+  <meta property="og:image" content="https://raw.githubusercontent.com/il1mated/ilimated-portfolio/main/assets/motion-share.jpg">
   <meta property="og:image:alt" content="Ilimated — сайты и Python, личное портфолио">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=devices">
-  <script src="main.js?v=devices" defer></script>
+  <link rel="stylesheet" href="style.css?v=motion">
+  <script src="main.js?v=motion" defer></script>
 </head>
 <body id="top">
+  <div class="scroll-progress" aria-hidden="true"></div>
   <a href="#main" class="skip">Перейти к содержанию</a>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -52,11 +53,9 @@
           <div class="unit family-monitor">
             <div class="studio-monitor">
               <div class="monitor-frame">
-                <div class="deutsch">
-                  <div class="deutsch-nav"><strong>DeutschFlow</strong><span>Немецкий</span></div>
-                  <div class="deutsch-inner"><div class="deutsch-side"><span>Сегодня</span><span>Слова</span><span>Практика</span></div>
-                    <div class="deutsch-lesson"><span>Карточки</span><strong>der Zug</strong><small>поезд</small><div class="deutsch-chip">Повторение</div></div>
-                  </div>
+                <div class="bot-screen">
+                  <div class="bot-toolbar"><svg><use href="#telegram"/></svg><div><strong>F1 Notify Bot</strong><small>бот для Telegram</small></div><span>•••</span></div>
+                  <div class="bot-chat"><div class="bot-bubble"><strong>Уведомление</strong><span>Квалификация скоро начнётся.</span></div></div>
                 </div>
               </div>
               <div class="monitor-stem"></div>
@@ -79,13 +78,19 @@
               <div class="phone15-screen">
                 <span class="phone15-island"><i></i></span>
                 <div class="phone15-status"><span>9:41</span><svg viewBox="0 0 35 12" fill="currentColor"><path d="M1 7h2v4H1zm4-2h2v6H5zm4-2h2v8H9zm4-2h2v10h-2zm6 1h13a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H19a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm1 2v5h11V4h-11zm14 1h1v3h-1z"/></svg></div>
-                <div class="phone15-content"><span>F1 Notify</span><strong>Гоночный<br>уик-энд.</strong><ul><li>Практика</li><li>Квалификация</li><li>Гонка</li></ul></div>
+                <div class="flow-screen">
+                  <div class="flow-header"><strong>DeutschFlow</strong><span>A1</span></div>
+                  <div class="flow-progress"><span>Повторение</span><span>03/08</span><i></i></div>
+                  <div class="flow-card"><span>СЛОВО ДНЯ</span><strong lang="de">der Zug</strong><small>поезд</small></div>
+                  <div class="flow-next">Следующее слово <span>→</span></div>
+                  <div class="flow-tabs"><span>Сегодня</span><span>Слова</span></div>
+                </div>
                 <span class="phone15-home"></span>
               </div>
             </div>
           </div>
         </div>
-        <figcaption id="product-label"><span>Телефон — F1 Notify Bot</span><span>Ноутбук — Apex Detailing</span><span>Монитор — DeutschFlow (макет)</span></figcaption>
+        <figcaption id="product-label"><span><b>Телефон</b> DeutschFlow (макет)</span><span><b>Ноутбук</b> Apex Detailing</span><span><b>Монитор</b> F1 Notify Bot</span></figcaption>
         <div class="finish" role="group" aria-label="Цвет корпуса ноутбука" hidden>
           <span class="finish-name" aria-live="polite">Графит</span>
           <button type="button" data-finish="graphite" data-label="Графит" aria-label="Графит" aria-pressed="true"></button>
@@ -95,9 +100,9 @@
       </figure>
     </section>
     <section class="work layout" id="work" aria-labelledby="work-title">
-      <div class="heading-row"><h2 id="work-title">Избранные проекты.</h2><a class="arrow-link" href="https://github.com/il1mated">Все репозитории <svg aria-hidden="true" focusable="false"><use href="#chevron"/></svg></a></div>
+      <div class="heading-row" data-reveal><h2 id="work-title">Избранные проекты.</h2><a class="arrow-link" href="https://github.com/il1mated">Все репозитории <svg aria-hidden="true" focusable="false"><use href="#chevron"/></svg></a></div>
       <div class="showcase">
-        <article class="case case-apex">
+        <article class="case case-apex" data-reveal>
           <div class="case-copy">
             <h3>Apex Detailing</h3>
             <p>Адаптивный демосайт студии детейлинга. Услуги, пакеты и форма заявки.</p>
@@ -105,38 +110,40 @@
           </div>
           <div class="apex-visual"><img src="assets/apex-case.jpg" alt="" width="1130" height="706" loading="lazy"></div>
         </article>
-        <article class="case case-f1">
+        <article class="case case-f1" data-reveal>
           <div class="case-copy">
             <h3>F1 Notify Bot</h3>
             <p>Telegram-бот на Python, который мы сделали с другом. Напоминает о сессиях Формулы-1.</p>
             <a class="arrow-link" href="https://github.com/il1mated/f1-notify-bot" aria-label="Исходники F1 Notify Bot">Исходники <svg aria-hidden="true" focusable="false"><use href="#chevron"/></svg></a>
           </div>
-          <div class="phone-visual" aria-hidden="true">
-            <div class="phone">
-              <div class="phone-camera"></div>
-              <div class="phone-brand">F1 Notify</div>
-              <div class="phone-day">Гоночный<br>уик-энд.</div>
-              <div class="race-list"><div>Практика</div><div>Квалификация</div><div>Гонка</div></div>
-            </div>
+          <div class="timing-visual" aria-hidden="true">
+            <svg class="timing-track" viewBox="0 0 460 240" fill="none" preserveAspectRatio="none">
+              <defs><pattern id="timing-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#ffffff" stroke-opacity=".10"/></pattern></defs>
+              <path fill="url(#timing-grid)" d="M0 0h460v240H0z"/>
+              <path class="track-outline" d="M14 217 117 166Q134 157 139 143L154 95Q159 77 178 77h97q17 0 28-12l25-27q14-15 34-8l43 15q20 7 20 26v37q0 20-21 26l-57 15q-16 4-25 20l-17 32q-10 19-32 19H14Z"/>
+              <path class="track-run" pathLength="1" d="M14 217 117 166Q134 157 139 143L154 95Q159 77 178 77h97q17 0 28-12l25-27q14-15 34-8l43 15q20 7 20 26v37q0 20-21 26l-57 15q-16 4-25 20l-17 32q-10 19-32 19H14Z"/>
+            </svg>
+            <div class="timing-kicker"><i></i> УВЕДОМЛЕНИЕ <span>01 / 03</span></div>
+            <div class="timing-copy"><span>СЛЕДУЮЩАЯ СЕССИЯ</span><strong>Квалификация</strong><small>Пример напоминания в Telegram</small></div>
           </div>
         </article>
       </div>
     </section>
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="layout about-inner">
-        <h2 id="about-title">Обо мне.</h2>
+        <h2 id="about-title" data-reveal>Обо мне.</h2>
         <div>
-          <p class="about-copy">Я учусь на программной инженерии в ИКИТ СФУ. Мне нравится собирать вещи, которыми удобно пользоваться: от интерфейса до скрипта, экономящего пару действий каждый день.</p>
-          <a class="sfu arrow-link" href="https://sfu.ru/ru"><img src="assets/sfu.svg" alt="Сибирский федеральный университет" width="172" height="36" loading="lazy"><svg aria-hidden="true" focusable="false"><use href="#arrow"/></svg></a>
-          <dl class="stack" aria-label="Инструменты"><div><dt>Python</dt><dd>Flask, FastAPI, автоматизация</dd></div><div><dt>Веб</dt><dd>HTML, CSS, JavaScript</dd></div><div><dt>Публикация</dt><dd>GitHub, Vercel, Supabase</dd></div></dl>
+          <p class="about-copy" data-reveal>Я учусь на программной инженерии в ИКИТ СФУ. Мне нравится собирать вещи, которыми удобно пользоваться: от интерфейса до скрипта, экономящего пару действий каждый день.</p>
+          <a class="sfu arrow-link" data-reveal href="https://sfu.ru/ru"><img src="assets/sfu.svg" alt="Сибирский федеральный университет" width="172" height="36" loading="lazy"><svg aria-hidden="true" focusable="false"><use href="#arrow"/></svg></a>
+          <dl class="stack" data-reveal aria-label="Инструменты"><div><dt>Python</dt><dd>Flask, FastAPI, автоматизация</dd></div><div><dt>Веб</dt><dd>HTML, CSS, JavaScript</dd></div><div><dt>Публикация</dt><dd>GitHub, Vercel, Supabase</dd></div></dl>
         </div>
       </div>
     </section>
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="layout">
-        <h2 id="contact-title">На связи.</h2>
-        <p>Есть идея для сайта или небольшого скрипта?<br>Обсудим в Telegram.</p>
-        <div class="actions"><a class="pill" href="https://t.me/Ilimated"><svg aria-hidden="true" focusable="false"><use href="#telegram"/></svg>@Ilimated</a><a class="outline-light" href="https://github.com/il1mated">GitHub <svg aria-hidden="true" focusable="false"><use href="#chevron"/></svg></a></div>
+        <h2 id="contact-title" data-reveal>На связи.</h2>
+        <p data-reveal>Есть идея для сайта или небольшого скрипта?<br>Обсудим в Telegram.</p>
+        <div class="actions" data-reveal><a class="pill" href="https://t.me/Ilimated"><svg aria-hidden="true" focusable="false"><use href="#telegram"/></svg>@Ilimated</a><a class="outline-light" href="https://github.com/il1mated">GitHub <svg aria-hidden="true" focusable="false"><use href="#chevron"/></svg></a></div>
       </div>
     </section>
   </main>
