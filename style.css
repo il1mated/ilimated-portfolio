@@ -174,3 +174,9 @@ footer h2{font-size:clamp(1rem,1.4vw,1.4rem);letter-spacing:-.01em}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* The flag keeps its static tricolor when reduced motion is requested. */
+@media(prefers-reduced-motion:no-preference){
+  .flag{flex:none;width:26px;height:19px;border-radius:0;background:url("assets/flag-ru-wave.svg") center/contain no-repeat;box-shadow:none}
+  @media(max-width:740px){.flag{width:23px;height:17px}}
+}
