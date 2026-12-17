@@ -17,7 +17,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=polish">
+  <link rel="stylesheet" href="style.css?v=f1phone">
   <script src="main.js?v=polish" defer></script>
 </head>
 <body id="top">
@@ -117,7 +117,7 @@
           </div>
           <div class="apex-visual"><img src="assets/apex-case.jpg" alt="" width="1130" height="706" loading="lazy"></div>
         </article>
-        <article class="case case-f1" data-reveal>
+        <article class="case case-f1" id="f1-notify" data-reveal>
           <div class="case-copy">
             <h3>F1 Notify Bot</h3>
             <p>Telegram-бот на Python, который мы сделали с другом. Напоминает о сессиях Формулы-1.</p>
@@ -130,8 +130,22 @@
               <path class="track-outline" d="M14 217 117 166Q134 157 139 143L154 95Q159 77 178 77h97q17 0 28-12l25-27q14-15 34-8l43 15q20 7 20 26v37q0 20-21 26l-57 15q-16 4-25 20l-17 32q-10 19-32 19H14Z"/>
               <path class="track-run" pathLength="1" d="M14 217 117 166Q134 157 139 143L154 95Q159 77 178 77h97q17 0 28-12l25-27q14-15 34-8l43 15q20 7 20 26v37q0 20-21 26l-57 15q-16 4-25 20l-17 32q-10 19-32 19H14Z"/>
             </svg>
-            <div class="timing-kicker"><i></i> УВЕДОМЛЕНИЕ <span>01 / 03</span></div>
-            <div class="timing-copy"><span>СЛЕДУЮЩАЯ СЕССИЯ</span><strong>Квалификация</strong><small>Пример напоминания в Telegram</small></div>
+            <div class="timing-kicker"><i></i> TELEGRAM</div>
+            <div class="timing-copy"><span>СЛЕДУЮЩАЯ СЕССИЯ</span><strong>Квалификация</strong><small>Пример уведомления</small></div>
+            <div class="case-handset">
+              <div class="phone15">
+                <div class="phone15-buttons"><i></i><i></i><i></i></div><div class="phone15-power"></div>
+                <div class="phone15-screen">
+                  <span class="phone15-island"><i></i></span>
+                  <div class="phone15-status"><span>9:41</span><svg viewBox="0 0 30 12" fill="currentColor"><path d="M1 8h2v3H1zm4-3h2v6H5zm4-3h2v9H9zm6 0h12v9H15zm13 3h1v3h-1z"/></svg></div>
+                  <div class="case-chat-head"><svg><use href="#telegram"/></svg><div><b>F1 Notify Bot</b><small>бот</small></div></div>
+                  <div class="case-chat-date">Сегодня</div>
+                  <div class="case-chat-bubble"><b>Квалификация</b><p>Сессия скоро начнётся.</p><time>9:41</time></div>
+                  <div class="case-chat-compose">Сообщение</div>
+                  <span class="phone15-home"></span>
+                </div>
+              </div>
+            </div>
           </div>
         </article>
       </div>

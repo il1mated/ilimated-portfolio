@@ -253,7 +253,7 @@ h2{font-size:clamp(2.65rem,6.3vw,6rem);font-weight:770;letter-spacing:-.062em;li
 .timing-kicker i{width:.56em;height:.56em;background:#ff7668;border-radius:50%}
 .timing-kicker span{margin-left:auto;color:#ffb2a7}
 .timing-copy{display:grid;justify-items:start;padding:.75em .9em;background:#201718;border-left:2px solid #ff7668;width:max-content;max-width:100%;border-radius:0 .5rem .5rem 0}
-.timing-copy strong{font-size:clamp(1.4rem,9cqi,2.8rem);line-height:1.14;letter-spacing:-.05em}
+.timing-copy strong{font-size:clamp(1rem,7.25cqi,2.35rem);line-height:1.14;letter-spacing:-.05em}
 .timing-copy span,.timing-copy small{color:#ffd1c8}
 
 .scroll-progress{position:fixed;top:0;left:0;right:0;height:2px;background:#78bfff;z-index:100;transform-origin:left;transform:scaleX(0);pointer-events:none}
@@ -275,4 +275,50 @@ h2{font-size:clamp(2.65rem,6.3vw,6rem);font-weight:770;letter-spacing:-.062em;li
   .family-laptop{width:72%;left:1%;top:32%}
   .family-phone{width:27%;right:1%;top:23%}
   .product figcaption{column-gap:.7rem;font-size:.73rem}
+}
+
+
+/* The F1 case uses the same precise hardware as the main showcase. */
+.timing-visual{min-height:204px;padding-right:45%}
+.timing-copy{position:relative;z-index:1}
+.case-handset{
+  position:absolute;top:7%;bottom:7%;right:7%;height:86%;aspect-ratio:70.6 / 146.6;
+  container-type:inline-size;
+}
+.case-handset .phone15{
+  background:linear-gradient(155deg,#aeabb4,#525761 45%,#868891 75%,#454750);
+  box-shadow:inset 0 0 0 .36cqi #aeb0b8,0 12px 28px #0009
+}
+.case-handset .phone15-screen{
+  background:radial-gradient(circle at 10% 11%,#89a8d320 0 .8cqi,transparent 1.15cqi) 0 0/8cqi 8cqi,#121e30;
+}
+.case-chat-head{
+  position:absolute;inset:12% 0 auto;padding:5% 7%;display:flex;align-items:center;gap:6%;
+  background:#1a293e;text-align:left;font-size:8.4cqi;line-height:1.12
+}
+.case-chat-head svg{width:19cqi;height:19cqi;padding:4cqi;border-radius:50%;background:#27638a}
+.case-chat-head small{display:block;color:#a9bfda;font-size:.76em;margin-top:.26em}
+.case-chat-date{
+  position:absolute;top:28%;left:50%;transform:translateX(-50%);padding:.4em .75em;border-radius:99px;
+  background:#273950;color:#dce8fa;font-size:6.8cqi;line-height:1;
+}
+.case-chat-bubble{
+  position:absolute;inset:37% 9% auto 7%;padding:9%;border-radius:10cqi 10cqi 10cqi 2.4cqi;
+  background:#283d55;color:#fff;text-align:left;font-size:8.7cqi;line-height:1.25
+}
+.case-chat-bubble b{font-size:8.1cqi}
+.case-chat-bubble p{margin:.55em 0 0;font-size:.92em;color:#e2efff}
+.case-chat-bubble time{display:block;text-align:right;font-size:.72em;color:#b1c7e1;margin-top:.55em}
+.case-chat-compose{
+  position:absolute;inset:auto 7% 8%;padding:6% 9%;border-radius:99px;
+  background:#25364e;color:#aebfd4;font-size:7.4cqi;text-align:left;line-height:1
+}
+@media(prefers-reduced-motion:no-preference){
+  .motion-on .case-handset{transition:transform .85s var(--ease) .1s}
+  .motion-on .reveal-pending .case-handset{transform:translate(7%,14%) rotate(5deg)}
+}
+@media(max-width:380px){
+  .timing-visual{padding-inline-start:.8rem}
+  .case-handset{right:4%}
+  .timing-copy{padding-inline:.55em}
 }
