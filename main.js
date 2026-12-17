@@ -54,7 +54,11 @@ const family = document.querySelector(".device-family");
 const progress = document.querySelector(".scroll-progress");
 const revealItems = [...document.querySelectorAll("[data-reveal]")];
 const clamp = (n) => Math.max(0, Math.min(1, n));
-const easing = (n) => 1 - (1 - clamp(n)) ** 2;
+const easeOut = (n) => 1 - (1 - clamp(n)) ** 3;
+const smooth = (n) => {
+  const t = clamp(n);
+  return t * t * (3 - 2 * t);
+};
 let pendingFrame = 0;
 let observer;
 
@@ -65,13 +69,16 @@ function drawScroll() {
   const maxScroll = Math.max(1, document.documentElement.scrollHeight - viewport);
   progress.style.transform = `scaleX(${clamp(scrollY / maxScroll)})`;
   const phase = (viewport * .98 - family.getBoundingClientRect().top) / (viewport * .72);
-  const monitor = easing(phase / .76);
-  const laptop = easing((phase - .08) / .79);
-  const phone = easing((phase - .18) / .82);
+  const monitorPhase = phase / .74;
+  const laptopPhase = (phase - .075) / .80;
+  const phonePhase = (phase - .17) / .83;
+  const monitor = 1 - easeOut(monitorPhase);
+  const laptop = 1 - easeOut(laptopPhase);
+  const phone = 1 - easeOut(phonePhase);
   for (const [key, value] of Object.entries({
-    "--monitor-o": monitor, "--monitor-y": `${(1-monitor)*48}px`,
-    "--laptop-o": laptop, "--laptop-y": `${(1-laptop)*66}px`, "--lid-x": `${(1-laptop)*-25}deg`,
-    "--phone-o": phone, "--phone-y": `${(1-phone)*82}px`, "--phone-r": `${(1-phone)*12}deg`
+    "--monitor-o": smooth(monitorPhase * 1.5), "--monitor-x": `${monitor*22}px`, "--monitor-y": `${monitor*27}px`, "--monitor-s": 1-monitor*.038,
+    "--laptop-o": smooth(laptopPhase * 1.5), "--laptop-x": `${laptop*-27}px`, "--laptop-y": `${laptop*40}px`, "--lid-x": `${laptop*-17}deg`,
+    "--phone-o": smooth(phonePhase * 1.55), "--phone-x": `${phone*24}px`, "--phone-y": `${phone*51}px`, "--phone-r": `${phone*4}deg`, "--phone-s": 1-phone*.04
   })) family.style.setProperty(key, value);
 }
 
