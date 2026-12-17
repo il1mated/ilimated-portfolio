@@ -63,7 +63,7 @@ window.addEventListener("blur",clearHover);
 const stage = document.querySelector(".race-stage");
 function loadRace() {
   const script = document.createElement("script");
-  script.src = "assets/race.js?v=ilm63";
+  script.src = "assets/rb22-view.js";
   script.async = true;
   document.head.append(script);
 }
