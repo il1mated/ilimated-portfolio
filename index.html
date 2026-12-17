@@ -12,13 +12,14 @@
   <meta property="og:locale" content="ru_RU">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://raw.githubusercontent.com/il1mated/ilimated-portfolio/main/assets/share.jpg">
-  <meta property="og:image:alt" content="Ilimated и объёмная стеклянная петля с цветными бликами">
+  <meta property="og:image:alt" content="Ilimated и серебристый болид Формулы-1">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="main.js" defer></script>
+  <script src="assets/race.js" defer></script>
 </head>
 <body id="top">
   <a href="#main" class="skip">Перейти к содержанию</a>
@@ -39,9 +40,13 @@
       <section class="hero" aria-labelledby="name">
         <div class="intro">
           <div class="location"><span class="flag" aria-hidden="true"></span>Красноярск, Россия<span class="dash"></span><time aria-label="Время в Красноярске">UTC+7</time></div>
-          <h1 id="name" lang="en">Ilimated</h1>
-          <div class="art" aria-hidden="true">
-            <div class="orb"><img src="assets/loop.webp" alt="" width="1300" height="1300" fetchpriority="high"></div>
+          <h1 id="name" class="wordmark" lang="en" aria-label="Ilimated"><span class="glyph" aria-hidden="true"><span class="ink">I</span></span><span class="glyph" aria-hidden="true"><span class="ink">l</span></span><span class="glyph" aria-hidden="true"><span class="ink">i</span></span><span class="glyph" aria-hidden="true"><span class="ink">m</span></span><span class="glyph" aria-hidden="true"><span class="ink">a</span></span><span class="glyph" aria-hidden="true"><span class="ink">t</span></span><span class="glyph" aria-hidden="true"><span class="ink">e</span></span><span class="glyph" aria-hidden="true"><span class="ink">d</span></span></h1>
+          <div class="art">
+            <div class="race-stage">
+              <img src="assets/race-poster.webp" alt="" width="720" height="600">
+              <canvas aria-hidden="true"></canvas>
+              <button class="spin-toggle" type="button" aria-label="Пауза вращения болида" aria-pressed="false" hidden>Пауза</button>
+            </div>
           </div>
           <p>Делаю небольшие веб-проекты<br>и автоматизирую задачи на&nbsp;Python.</p>
           <a class="glass cta" href="https://t.me/Ilimated"><svg><use href="#telegram"/></svg>Написать в Telegram<svg class="out"><use href="#arrow"/></svg></a>

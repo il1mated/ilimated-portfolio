@@ -20,27 +20,41 @@ palette.addEventListener("click", (event) => {
   }
 });
 
-const motion = matchMedia("(prefers-reduced-motion: no-preference) and (pointer: fine) and (min-width: 741px)");
-const hero = document.querySelector(".hero");
-const orb = document.querySelector(".orb");
-function rest() {
-  for (const prop of ["--x", "--y", "--roll"]) orb.style.removeProperty(prop);
-}
-function follow({clientX, clientY}) {
-  const bounds = hero.getBoundingClientRect();
-  const x = (clientX - bounds.left) / bounds.width - .5;
-  const y = (clientY - bounds.top) / bounds.height - .5;
-  orb.style.setProperty("--x", x * 18 + "px");
-  orb.style.setProperty("--y", y * 26 + "px");
-  orb.style.setProperty("--roll", x * 6 + "deg");
-}
-function setMotion() {
-  if (motion.matches) hero.addEventListener("pointermove", follow);
-  else {
-    hero.removeEventListener("pointermove", follow);
-    rest();
+
+const wordmark = document.querySelector(".wordmark");
+const letters = [...wordmark.querySelectorAll(".glyph")];
+const fancy = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+const identityHues = [164,188,202,229,251,275,304,325];
+let hoverActive = false;
+const clearHover = () => {
+  if (!hoverActive) return;
+  hoverActive = false;
+  for (const letter of letters) letter.removeAttribute("style");
+};
+wordmark.addEventListener("pointermove", (event) => {
+  if (!fancy.matches || event.pointerType === "touch") return;
+  hoverActive = true;
+  const rect = wordmark.getBoundingClientRect();
+  const topBias = Math.max(-1, Math.min(1, 2*(event.clientY-rect.top)/rect.height-1));
+  for (const [i, letter] of letters.entries()) {
+    const slot = letter.getBoundingClientRect();
+    const delta = (event.clientX-(slot.left+slot.width/2))/(rect.height*.26);
+    const weight = Math.max(0, 1-Math.abs(delta)/1.85)**1.45;
+    const strength = weight * (i%2===0?1:-1);
+    letter.style.setProperty("--lift", (-weight*(.135-.043*topBias)).toFixed(4)+"em");
+    letter.style.setProperty("--tilt", (strength*13+delta*weight*8).toFixed(2)+"deg");
+    letter.style.setProperty("--wide", (1+.115*weight).toFixed(3));
+    letter.style.setProperty("--stretch", (1+.245*weight).toFixed(3));
+    letter.style.setProperty("--hue", (identityHues[i]+topBias*25).toFixed(0));
+    letter.style.setProperty("--energy",weight.toFixed(3));
+    letter.style.setProperty("--shear",(-delta*weight*12).toFixed(2)+"deg");
   }
-}
-hero.addEventListener("pointerleave", rest);
-motion.addEventListener("change", setMotion);
-setMotion();
+});
+wordmark.addEventListener("pointerleave",clearHover);
+wordmark.addEventListener("pointercancel",clearHover);
+fancy.addEventListener("change",clearHover);
+
+window.addEventListener("pointermove", (event) => {
+  if (!wordmark.contains(event.target)) clearHover();
+}, {capture:true,passive:true});
+window.addEventListener("blur",clearHover);

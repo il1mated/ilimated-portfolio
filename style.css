@@ -62,9 +62,6 @@ h1{font-weight:650;letter-spacing:-.084em;font-size:min(14.4vw,249px);line-heigh
 .intro p{font-size:clamp(1.24rem,1.82vw,2rem);line-height:1.42;letter-spacing:-.033em;color:#d5d5df}
 .art{position:absolute;z-index:-1;width:53%;right:-4.3%;top:calc(50% - 36px);transform:translateY(-50%);pointer-events:none}
 .art::before{content:"";position:absolute;inset:0 3%;background:radial-gradient(ellipse at 67% 30%,var(--cold),transparent 60%),radial-gradient(ellipse at 35% 67%,var(--hot),transparent 54%);filter:blur(56px);opacity:.18}
-.orb{transform:translate3d(var(--x,0),var(--y,0),0) rotate(var(--roll,0deg));transition:transform 1.25s cubic-bezier(.2,.64,.28,1)}
-.orb img{width:100%;height:auto;filter:var(--filter);transition:filter .55s;animation:arrive 1.05s cubic-bezier(.22,.65,.25,1) both}
-@keyframes arrive{from{opacity:0;transform:translateY(18px) rotate(-7deg) scale(.95)}to{opacity:1;transform:none}}
 .cta{padding:0 23px;min-height:60px;margin-top:36px;gap:13px;font-weight:650;letter-spacing:-.015em;overflow:hidden;transition:box-shadow .3s,transform .3s;background:linear-gradient(108deg,#f7ffff25,#a3b5ff10 53%,#ffd4ee20)}
 .cta::before{background:linear-gradient(110deg,var(--tint),#fffffff2 15%,#fff3 30%,#fff2 69%,var(--cold) 89%,var(--hot))}
 .cta::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 6% 120%,var(--tint),transparent 30%),radial-gradient(ellipse at 92% -15%,var(--hot),transparent 26%),linear-gradient(112deg,transparent 30%,#fff5 42%,transparent 54%) -250px 0 no-repeat;opacity:.36;transition:background-position .75s}
@@ -180,3 +177,38 @@ footer h2{font-size:clamp(1rem,1.4vw,1.4rem);letter-spacing:-.01em}
   .flag{flex:none;width:26px;height:19px;border-radius:0;background:url("assets/flag-ru-wave.svg") center/contain no-repeat;box-shadow:none}
   @media(max-width:740px){.flag{width:23px;height:17px}}
 }
+
+
+/* The title keeps its normal layout; only the glyph ink moves. */
+.wordmark{display:block;width:max-content;max-width:100%;position:relative;z-index:1}
+.wordmark .glyph,.wordmark .ink{display:inline-block}
+.wordmark .ink{
+  color:color-mix(in srgb,#f5f6f9,hsl(var(--hue,190) 100% 67%) calc(var(--energy,0)*100%));
+  transform:translateY(var(--lift,0em)) rotate(var(--tilt,0deg)) skewX(var(--shear,0deg)) scale(var(--wide,1),var(--stretch,1));
+  transform-origin:center 72%;
+  text-shadow:0 .035em .23em hsl(var(--hue,190) 100% 64% / calc(var(--energy,0)*.65));
+  transition:transform .32s cubic-bezier(.16,1.25,.3,1),color .18s,text-shadow .24s;
+}
+.art{z-index:0;width:60%;right:-5%;top:calc(50% - 12px)}
+.intro p,.intro .location{position:relative;z-index:1}
+.art::before{opacity:.22;inset:7% 4% 3%}
+.race-stage{position:relative;width:100%;aspect-ratio:1.22;isolation:isolate}
+.race-stage canvas,.race-stage>img{position:absolute;width:100%;height:100%;inset:0;object-fit:contain}
+.race-stage canvas{visibility:hidden}
+.race-stage.is-live canvas{visibility:visible}
+.race-stage.is-live>img{visibility:hidden}
+.race-stage .spin-toggle{
+  position:absolute;right:12%;bottom:4%;z-index:1;pointer-events:auto;
+  padding:.48rem .75rem;border:1px solid #ffffff30;
+  border-radius:50px;background:#0b111bdc;color:#e0e6ef;
+  font:inherit;font-size:.73rem;font-weight:600;line-height:1.2;cursor:pointer;
+}
+.race-stage:not(.is-live) .spin-toggle,.race-stage .spin-toggle[hidden]{display:none}
+.race-stage .spin-toggle:focus-visible{outline:2px solid var(--tint);outline-offset:3px}
+@media(max-width:1000px){.art{width:57%;right:-4%}}
+@media(max-width:740px){
+  .art{width:min(89vw,420px);right:auto;top:auto;margin:-1vw 0 .55rem}
+  .race-stage{aspect-ratio:1.36}
+  .race-stage .spin-toggle{right:4%;bottom:2%}
+}
+@media(prefers-reduced-motion:reduce){.wordmark .ink{transform:none;text-shadow:none}}
