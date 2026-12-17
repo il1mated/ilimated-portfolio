@@ -49,3 +49,14 @@ window.addEventListener("pointermove", (event) => {
   if (!wordmark.contains(event.target)) clearHover();
 }, {capture:true,passive:true});
 window.addEventListener("blur",clearHover);
+
+const family = document.querySelector(".device-family");
+if (family && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  family.classList.add("motion-ready");
+  const reveal = new IntersectionObserver((entries, observer) => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    family.classList.add("in-view");
+    observer.disconnect();
+  }, { threshold: .16 });
+  reveal.observe(family);
+}

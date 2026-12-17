@@ -157,3 +157,90 @@ h2{font-size:clamp(2.65rem,6.3vw,6rem);font-weight:770;letter-spacing:-.062em;li
   .ink,.case:hover img{transform:none}
   .case:hover .phone{transform:rotate(-8deg)}
 }
+
+/* Layered device showcase: the panels are HTML, not a heavy video or 3D bundle. */
+.device-family{
+  position:relative;display:block;width:100%;aspect-ratio:2.10;isolation:isolate;
+  --metal-edge:#b8b1a1;--metal-dark:#635d55
+}
+.device-family .unit{position:absolute;visibility:visible;will-change:auto}
+.family-monitor{width:52%;right:1%;top:2%;z-index:1}
+.family-laptop{width:63%;left:10%;top:24%;z-index:2}
+.family-phone{width:16.2%;left:1%;top:29%;z-index:3}
+.family-laptop .device-lid{transform-origin:center bottom}
+.studio-monitor{position:relative;width:100%}
+.monitor-frame{
+  position:relative;z-index:1;border-radius:clamp(.42rem,1.28vw,1.05rem);
+  padding:clamp(3px,.7vw,9px);background:#10131a;
+  box-shadow:0 0 0 1px #687484,0 18px 32px #0008;overflow:hidden
+}
+.monitor-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(123deg,#ffffff0f,transparent 40%)}
+.monitor-stem{
+  width:15%;aspect-ratio:1.12;margin:-1% auto 0;
+  background:linear-gradient(90deg,#30343b,#9d9b97 32%,#9d9b97 64%,#414351);
+  clip-path:polygon(13% 0,87% 0,94% 100%,6% 100%)
+}
+.monitor-base{width:39%;height:clamp(5px,1vw,12px);margin:-.12rem auto 0;border-radius:60% 60% 40% 40%;background:linear-gradient(#adacaa,#505563);box-shadow:0 15px 25px #0008}
+.deutsch{
+  display:grid;grid-template-rows:auto 1fr;aspect-ratio:16/9;text-align:left;overflow:hidden;
+  padding:0;color:#18221f;background:#e1ebdf;container-type:inline-size;
+}
+.deutsch-nav{display:flex;justify-content:space-between;align-items:center;background:#f4f7f2;border-bottom:1px solid #c9d6c7;padding:3.6% 5%;font-size:3.1cqi}
+.deutsch-nav strong{font-weight:820;letter-spacing:-.055em}
+.deutsch-nav span{color:#4c6353;font-size:2.55cqi;font-weight:680}
+.deutsch-inner{display:grid;grid-template-columns:44% 1fr;min-height:0}
+.deutsch-side{display:grid;align-content:start;gap:23%;padding:14% 13%;color:#4f6458;font-size:2.8cqi;font-weight:680}
+.deutsch-lesson{background:#f9fbf7;margin:5% 8% 8% 0;padding:6% 8%;border-radius:10px;display:grid;align-content:start;line-height:1.17}
+.deutsch-lesson>span{font-size:2.71cqi;color:#3f6250;font-weight:780}
+.deutsch-lesson>strong{font-size:7.5cqi;letter-spacing:-.06em;margin-top:4%}
+.deutsch-lesson>small{font-size:3cqi;margin:4% 0 8%;color:#4c6353}
+.deutsch-chip{width:max-content;padding:4% 6%;border-radius:3cqi;background:#d0e4cc;font-size:2.65cqi;font-weight:780}
+.phone15{
+  position:relative;aspect-ratio:70.6 / 146.6;border-radius:16.8% / 8.1%;padding:2.5%;
+  background:linear-gradient(109deg,#7a7163 2%,#d5ccba 19%,#9e9587 45%,#514b43 72%,#b5ada0);
+  box-shadow:inset 0 0 0 1px #e0d5c799,0 19px 36px #0009;
+  container-type:inline-size;
+}
+.phone15::after{content:"";position:absolute;inset:1.6%;border:1px solid #fcf2e65c;border-radius:inherit;pointer-events:none}
+.phone15-screen{
+  position:relative;height:100%;overflow:hidden;border:1px solid #080908;border-radius:15.2% / 7.6%;
+  background:linear-gradient(164deg,#101a33 5%,#182e50 62%,#0c1731);color:#f7faff
+}
+.phone15-island{
+  position:absolute;left:50%;top:3.75%;transform:translateX(-50%);width:31%;height:4.52%;
+  border-radius:99px;background:#000;z-index:2;display:flex;align-items:center;justify-content:end;padding-inline-end:7%
+}
+.phone15-island i{width:10%;aspect-ratio:1;border-radius:50%;background:#18182d;box-shadow:inset 0 0 2px #53688783}
+.phone15-buttons,.phone15-power{position:absolute;top:17%;left:-1.4%;width:1.75%;height:27%;display:grid;grid-template-rows:13% 26% 26%;gap:13%;z-index:-1}
+.phone15-buttons i,.phone15-power{background:linear-gradient(#777063,#c4bcb0,#796e60);border-radius:3px}
+.phone15-power{width:1.44%;height:13%;left:auto;right:-1.1%;top:26%}
+.phone15-status{position:absolute;inset:4.65% 7.15% auto;display:flex;align-items:center;justify-content:space-between;font-size:6.1cqi;line-height:1;font-weight:770}
+.phone15-status svg{width:17%;height:auto}
+.phone15-content{position:absolute;inset:16% 9% 9%;text-align:left}
+.phone15-content>span{color:#90caff;font-weight:810;letter-spacing:.015em;font-size:7.2cqi}
+.phone15-content>strong{display:block;font-size:13.8cqi;letter-spacing:-.068em;line-height:.99;font-weight:830;margin:8% 0 15%}
+.phone15-content ul{display:grid;gap:5.5cqi;list-style:none;padding:0;line-height:1.15}
+.phone15-content li{padding:7.3% 8.6%;background:#ffffff19;border-radius:6.5cqi;font-size:7cqi;font-weight:690}
+.phone15-home{position:absolute;bottom:2.3%;left:32.5%;width:35%;height:1.2%;background:#d6dcfb;border-radius:9px}
+.product figcaption{display:flex;gap:.45rem 1.3rem;justify-content:center;flex-wrap:wrap}
+.product figcaption span{margin:0}
+@media (prefers-reduced-motion:no-preference){
+  .device-family.motion-ready:not(.in-view) .unit{opacity:0}
+  .device-family.in-view .family-phone{animation:phone-up .9s var(--ease) .36s both}
+  .device-family.in-view .family-laptop{animation:laptop-in .93s var(--ease) .18s both}
+  .device-family.in-view .family-laptop .device-lid{animation:lid-open .93s var(--ease) .18s both}
+  .device-family.in-view .family-monitor{animation:monitor-in 1.08s var(--ease) both}
+  @keyframes phone-up{from{opacity:0;transform:translate(-18px,55px) rotate(-8deg) scale(.94)}to{opacity:1;transform:none}}
+  @keyframes laptop-in{from{opacity:0;transform:translateY(54px) scale(.94)}to{opacity:1;transform:none}}
+  @keyframes lid-open{from{transform:perspective(760px) rotateX(-22deg)}to{transform:none}}
+  @keyframes monitor-in{from{opacity:0;transform:translate(26px,42px) scale(.95)}to{opacity:1;transform:none}}
+}
+@media(max-width:740px){
+  .device-family{aspect-ratio:1.71}
+  .family-monitor{width:60%;right:0;top:1%}
+  .family-laptop{width:70%;left:8%;top:29%}
+  .family-phone{width:20%;left:0;top:35%}
+  .deutsch-inner{grid-template-columns:59% 1fr}
+  .deutsch-lesson{border-radius:5px}
+  .product figcaption{margin-top:1.25rem;font-size:.73rem;gap:.25rem .67rem}
+}
