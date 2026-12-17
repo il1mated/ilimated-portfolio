@@ -36,8 +36,9 @@ wordmark.addEventListener("pointermove", (event) => {
   hoverActive = true;
   const rect = wordmark.getBoundingClientRect();
   const topBias = Math.max(-1, Math.min(1, 2*(event.clientY-rect.top)/rect.height-1));
+  const slots = letters.map((letter)=>letter.getBoundingClientRect());
   for (const [i, letter] of letters.entries()) {
-    const slot = letter.getBoundingClientRect();
+    const slot = slots[i];
     const delta = (event.clientX-(slot.left+slot.width/2))/(rect.height*.26);
     const weight = Math.max(0, 1-Math.abs(delta)/1.85)**1.45;
     const strength = weight * (i%2===0?1:-1);
@@ -58,3 +59,18 @@ window.addEventListener("pointermove", (event) => {
   if (!wordmark.contains(event.target)) clearHover();
 }, {capture:true,passive:true});
 window.addEventListener("blur",clearHover);
+
+const stage = document.querySelector(".race-stage");
+function loadRace() {
+  const script = document.createElement("script");
+  script.src = "assets/race.js?v=ilm63";
+  script.async = true;
+  document.head.append(script);
+}
+const seeRace = new IntersectionObserver(([entry],observer) => {
+  if (!entry.isIntersecting) return;
+  observer.disconnect();
+  if ("requestIdleCallback" in window) requestIdleCallback(loadRace,{timeout:650});
+  else setTimeout(loadRace,100);
+},{rootMargin:"120px"});
+seeRace.observe(stage);
